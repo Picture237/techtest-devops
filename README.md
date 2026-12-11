@@ -26,7 +26,8 @@ Implement pipeline automation that:
 cd app
 mvn test
 mvn package
- 
+```
+
 ### notes
 
 pipeline is in .github/workflows/ci-cd.yml
