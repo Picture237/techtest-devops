@@ -26,3 +26,16 @@ Implement pipeline automation that:
 cd app
 mvn test
 mvn package
+
+### notes
+
+pipeline is in .github/workflows/ci-cd.yml
+
+it build the app run the tests then build the docker image start it and run the smoke test (health /hello and commit check) on main it push the image to ghcr with the commit sha as tag
+
+things i fixed
+- jar was not starting repackage was missing in the pom
+- dockerfile didnt copy mvnw and .mvn so build was failing made it multi stage
+- first ci failed on push to ghcr unknown blob so i changed the push step
+
+to run local
