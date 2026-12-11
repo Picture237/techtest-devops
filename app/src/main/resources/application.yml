@@ -6,7 +6,15 @@ management:
     web:
       exposure:
         include: health,info
+  info:
+    env:
+      enabled: true
   endpoint:
     health:
       probes:
         enabled: true
+
+info:
+  app:
+    name: hello
+    commit: ${GIT_COMMIT:unknown}
